@@ -1,4 +1,4 @@
-package main
+package problem00
 
 import (
 	"bufio"
