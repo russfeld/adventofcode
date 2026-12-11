@@ -82,7 +82,7 @@ func TestProblem03b(t *testing.T) {
 	actual := Problem03b("../inputs/03.txt")
 
 	if example != expected[2] {
-		t.Errorf("Problem03b Example = %d, want %d", actual, expected[2])
+		t.Errorf("Problem03b Example = %d, want %d", example, expected[2])
 	}
 
 	if actual != expected[3] {
