@@ -94,7 +94,36 @@ func Problem04a(path string) int {
 func Problem04b(path string) int {
 	lines := readLines(path)
 
-	count := len(lines)
+	line := strings.Join(lines, "")
+
+	count := 0
+
+	// starting with length 2, try all "folds" of the code and see what works
+	found := false
+	for i := 2; i <= len(line); i++ {
+		answer := strings.Repeat("?", i)
+		works := true
+		for j := 0; j < len(line); j++ {
+			if answer[j%i] != '?' && line[j] != '?' && line[j] != answer[j%i] {
+				// fmt.Printf("Violated at length %d index %d %s", i, j, answer)
+				works = false
+				break
+			}
+			if answer[j%i] == '?' && line[j] != '?' {
+				//answer[j%i] = line[j]
+				answer = replaceByteAtIndex(answer, line[j], j%i)
+			}
+		}
+		if works {
+			// fmt.Printf("Found %s %d\n", answer, i)
+			count += i
+			found = true
+			break
+		}
+	}
+	if !found {
+		fmt.Printf("ERROR! %s failed", line)
+	}
 
 	return count
 }
